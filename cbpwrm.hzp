@@ -1,0 +1,103 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="cbpwrm" target="8" version="2">
+  <configuration
+    Name="Common"
+    build_intermediate_directory="$(ProjectDir)/$(Configuration)/obj"
+    build_output_directory="$(Configuration)" />
+  <configuration Name="dbg" inherited_configurations="Debug" />
+  <configuration
+    Name="Debug"
+    c_preprocessor_definitions="DEBUG"
+    gcc_debugging_level="Level 3"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Debug"
+    hidden="Yes" />
+  <configuration Name="rel" inherited_configurations="Release" />
+  <configuration
+    Name="Release"
+    c_preprocessor_definitions="NDEBUG"
+    gcc_debugging_level="None"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Optimize For Size"
+    hidden="Yes" />
+  <project Name="cbpwrm">
+    <configuration
+      CMSIS_CORE="Yes"
+      Name="Common"
+      Placement="Flash"
+      Target="STM32F103C6"
+      WARNING_LEVEL="4 (All)"
+      arm_architecture="v7M"
+      arm_core_type="Cortex-M3"
+      arm_fp_abi="Soft"
+      arm_fpu_type="None"
+      arm_library_optimization="Small"
+      arm_linker_heap_size="0"
+      arm_linker_process_stack_size="0"
+      arm_linker_stack_size="2048"
+      arm_linker_treat_warnings_as_errors="Yes"
+      arm_simulator_memory_simulation_filename="$(ProjectDir)/STM32SimulatorMemory.dll_x64"
+      arm_simulator_memory_simulation_parameter="STM32F103C6;0x8000;0x2800"
+      arm_target_connect_with_reset="Yes"
+      arm_target_interface_type="SWD"
+      arm_target_loader_applicable_loaders="Flash"
+      arm_target_loader_default_loader="Flash"
+      arm_target_trace_interface_type="None"
+      build_treat_warnings_as_errors="Yes"
+      c_preprocessor_definitions="__THUMB;STM32F10X_LD;STM32F103x6;__VECTORS=&quot;$(ProjectDir)/sys/STM32F103x6.vec&quot;;__SYSTEM_STM32F1XX;__TARGET_PROCESSOR_STM32F103C6"
+      c_user_include_directories="$(ProjectDir)/inc"
+      debug_register_definition_file="$(ProjectDir)/sys/STM32F103_Peripherals.xml"
+      debug_startup_completion_point="main"
+      gcc_c_language_standard="gnu11"
+      gcc_sign_compare_warning="Yes"
+      gcc_strict_prototypes_warning="Yes"
+      gcc_uninitialized_variables_warning="Yes"
+      gcc_unused_variable_warning="Yes"
+      linker_memory_map_file="$(ProjectDir)/sys/STM32F103C6_MemoryMap.xml"
+      linker_printf_fmt_level="int"
+      linker_printf_fp_enabled="No"
+      linker_printf_width_precision_supported="No"
+      linker_scanf_character_group_matching_enabled="No"
+      linker_scanf_fmt_level="int"
+      linker_scanf_fp_enabled="No"
+      linker_section_placement_file="$(ProjectDir)/sys/flash_placement.xml"
+      macros="DeviceVectorsFile=$(ProjectDir)/sys/STM32F103x6.vec;Family=STM32;Target=STM32F103C6;Placement=Flash"
+      project_directory=""
+      project_type="Executable"
+      target_get_partname_script="GetPartName()"
+      target_match_partname_script="MatchPartName(&quot;$(Target)&quot;)"
+      target_script_file="$(ProjectDir)/sys/STM32_Target.js"
+      target_trace_initialize_script="EnableTrace(&quot;$(TraceInterfaceType)&quot;)" />
+    <configuration
+      Name="Flash"
+      arm_target_flash_loader_file_path="$(LOADER:$(TargetsDir)/STM32/Release/Loader_rpc.elf)"
+      arm_target_loader_can_erase_all="Yes"
+      arm_target_loader_can_lock_all="No"
+      arm_target_loader_can_lock_range="No"
+      arm_target_loader_can_unlock_all="No"
+      arm_target_loader_can_unlock_range="No"
+      target_reset_script="FLASHReset()" />
+    <configuration Name="RAM" target_reset_script="Reset()" />
+    <folder Name="inc">
+      <file file_name="inc/stm32f103x6.h" />
+      <file file_name="inc/stm32f1xx.h" />
+      <file file_name="inc/system_stm32f1xx.h" />
+    </folder>
+    <folder Name="src">
+      <file file_name="src/main.c" />
+      <file file_name="src/STM32_Startup.s">
+        <configuration
+          Name="Common"
+          c_preprocessor_definitions="STARTUP_FROM_RESET" />
+      </file>
+      <file file_name="src/system_stm32f1xx.c" />
+      <file file_name="src/thumb_crt0.s" />
+    </folder>
+    <folder Name="System Files">
+      <file file_name="$(ProjectDir)/sys/flash_placement.xml" />
+      <file file_name="$(ProjectDir)/sys/STM32F103_Peripherals.xml" />
+      <file file_name="$(ProjectDir)/sys/STM32F103C6_MemoryMap.xml" />
+      <file file_name="$(ProjectDir)/sys/STM32F103x6.vec" />
+    </folder>
+  </project>
+</solution>
