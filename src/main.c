@@ -240,7 +240,7 @@ static unsigned
   /* do anything if an overflow is detected? (CAN_RF1R_FOVR1) */
   if(CAN1->RF1R & CAN_RF1R_FMP1) {
     pf->id  = (CAN_RI0R_STID & CAN1->sFIFOMailBox[FIFO1].RIR)  >> CAN_TI0R_STID_Pos;
-    pf->dlc = (CAN_RDT0R_DLC & CAN1->sFIFOMailBox[FIFO0].RDTR) >> CAN_RDT0R_DLC_Pos;
+    pf->dlc = (CAN_RDT1R_DLC & CAN1->sFIFOMailBox[FIFO1].RDTR) >> CAN_RDT1R_DLC_Pos;
     unsigned const rdlr = CAN1->sFIFOMailBox[FIFO1].RDLR;
     pf->data[0] = (CAN_RDL0R_DATA0 & rdlr) >> CAN_RDL0R_DATA0_Pos;
     pf->data[1] = (CAN_RDL0R_DATA1 & rdlr) >> CAN_RDL0R_DATA1_Pos;
