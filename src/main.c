@@ -124,7 +124,7 @@ typedef struct _ptdin_t {   /*! din thread data wrapper */
 typedef uint32_t flags_t;
 
 static flags_t flags;
-static uint32_t ticks;      /**< rolling timer tick counter */
+static volatile uint32_t ticks;      /**< rolling timer tick counter (written by SysTick ISR) */
 static uint32_t ms;         /**< 0-999 millseconds counter  */
 static uint32_t sec;        /**< 0-UINT_MAX seconds counter */
 static uint32_t loops;      /**< mainloop counter           */
