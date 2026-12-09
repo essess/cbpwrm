@@ -768,7 +768,7 @@ static void
 __NO_RETURN void
   main(void)
  {
-  SystemCoreClockUpdate(), assert(SystemCoreClock = 72000000);
+  SystemCoreClockUpdate(), assert(SystemCoreClock == 72000000);
 
   hold_init();
   dout_init();
